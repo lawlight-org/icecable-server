@@ -5,7 +5,7 @@ import { validateCredentials } from "../middlewares/credentials";
 const router: Router = Router();
 router.use(express.json());
 
-router.post("/me", session);
+router.get("/me", session);
 
 router.use(validateCredentials());
 router.post("/register", register);

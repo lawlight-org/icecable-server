@@ -76,9 +76,9 @@ export async function register(req: Request, res: Response) {
 }
 
 export async function session(req: Request, res: Response) {
-  const { token } = req.body;
+  const token = req.headers.authorization;
 
-  if (!validateToken(token)) {
+  if (!token || !validateToken(token)) {
     res.status(400).send();
     return;
   }
